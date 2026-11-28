@@ -1,0 +1,57 @@
+<main class="auth-container">
+    <section class="auth-card" aria-labelledby="login-title">
+        <div class="auth-brand">
+            <i class="material-symbols-outlined" aria-hidden="true">checklist</i>
+            <span>To-do List</span>
+        </div>
+
+        <header class="auth-header">
+            <h1 id="login-title">Welcome back</h1>
+            <p>Sign in to your account to organize your tasks.</p>
+        </header>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <div class="auth-field">
+                <label for="email">E-mail</label>
+                <div class="input-wrap">
+                    <i class="material-symbols-outlined" aria-hidden="true">mail</i>
+                    <input
+                        id="email"
+                        type="email"
+                        formControlName="email"
+                        placeholder="you@example.com"
+                        autocomplete="email">
+                </div>
+                @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+                    <span class="form-error-hint">Email is required.</span>
+                }
+                @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+                    <span class="form-error-hint">Enter a valid email address.</span>
+                }
+            </div>
+
+            <div class="auth-field">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <i class="material-symbols-outlined" aria-hidden="true">lock</i>
+                    <input
+                        id="password"
+                        type="password"
+                        formControlName="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password">
+                </div>
+                @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+                    <span class="form-error-hint">Password is required.</span>
+                }
+            </div>
+
+            <button class="auth-submit" type="submit">Log in</button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a routerLink="/register">Create account</a>
+        </p>
+    </section>
+</main>
