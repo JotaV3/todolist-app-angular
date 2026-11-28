@@ -19,7 +19,7 @@ export const AuthInterceptor: HttpInterceptorFn = (req, next) => {
     return next(authReq)
         .pipe(
             catchError((err: HttpErrorResponse) => {
-                if(err.status === 401){ // 401 = Unauthorized
+                if(err.status === 401 && !isPublic){ // 401 = Unauthorized
                     service.logout();
                 }
 
