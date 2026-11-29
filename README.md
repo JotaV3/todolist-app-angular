@@ -1,14 +1,8 @@
 # To-do List App
 
-A task planning app built with Angular and TypeScript, designed to help organize daily commitments with a clean interface and intuitive workflow.
+A task-planning application built with Angular and TypeScript. It is designed to help users organize daily commitments through a clean interface and intuitive workflow.
 
-> **Project status:** This application is under development. The task registration screen is currently a UI form; task creation and persistence are not yet implemented.
-
-## Screenshots
-
-### Task creation form
-
-![Task creation form](docs/images/task-registration.png)
+> **Project status:** The application is under development. The task registration screen currently provides the form UI; task creation and persistence are not yet implemented.
 
 ## Features
 
@@ -17,14 +11,14 @@ A task planning app built with Angular and TypeScript, designed to help organize
 - Task registration form with title, description, and due date fields
 - SCSS styling and Material Symbols icons
 
-## Tech stack
+## Tech Stack
 
 - Angular 22
 - TypeScript
 - SCSS
 - RxJS
 
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
@@ -36,15 +30,15 @@ A task planning app built with Angular and TypeScript, designed to help organize
 npm install
 ```
 
-### Run the development server
+### Start the development server
 
 ```bash
 npm start
 ```
 
-Open [http://localhost:4200](http://localhost:4200) in your browser. The app reloads automatically when source files change.
+Open [http://localhost:4200](http://localhost:4200) in your browser. The development server reloads automatically when source files change.
 
-## Available scripts
+## Available Scripts
 
 | Command | Description |
 | --- | --- |
@@ -53,7 +47,7 @@ Open [http://localhost:4200](http://localhost:4200) in your browser. The app rel
 | `npm run watch` | Build in development mode and rebuild when files change. |
 | `npm test` | Run unit tests. |
 
-## Project structure
+## Project Structure
 
 ```text
 src/
