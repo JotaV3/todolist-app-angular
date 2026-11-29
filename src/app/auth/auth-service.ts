@@ -18,13 +18,13 @@ export class AuthService {
 
     register(request: RegisterRequest): Observable<AuthResponse> {
         return this.http
-            .post<AuthResponse>(this.loginUrl, request)
+            .post<AuthResponse>(this.registerUrl, request)
             .pipe(tap((res) => localStorage.setItem(TOKEN_KEY, res.token)));
     }
 
     login(request: LoginRequest): Observable<AuthResponse> {
         return this.http
-            .post<AuthResponse>(this.registerUrl, request)
+            .post<AuthResponse>(this.loginUrl, request)
             .pipe(tap((res) => localStorage.setItem(TOKEN_KEY, res.token)));
     }
 
@@ -35,5 +35,9 @@ export class AuthService {
     logout(){
         localStorage.removeItem(TOKEN_KEY);
         this.router.navigate(['/login']);
+    }
+
+    isLoggedIn(): boolean {
+        return !!this.getToken();
     }
 }

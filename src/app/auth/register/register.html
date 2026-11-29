@@ -60,14 +60,17 @@
                         id="password"
                         type="password"
                         formControlName="password"
-                        placeholder="Minimum 6 characters"
+                        placeholder="8 to 100 characters"
                         autocomplete="new-password">
                 </div>
                 @if (form.controls.password.touched && form.controls.password.hasError('required')) {
                     <span class="form-error-hint">Password is required.</span>
                 }
                 @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
-                    <span class="form-error-hint">Password must have at least 6 characters.</span>
+                    <span class="form-error-hint">Password must have at least 8 characters.</span>
+                }
+                @if (form.controls.password.touched && form.controls.password.hasError('maxlength')) {
+                    <span class="form-error-hint">Password must not exceed 100 characters.</span>
                 }
             </div>
 
@@ -91,7 +94,13 @@
                 }
             </div>
 
-            <button class="auth-submit" type="submit">Create account</button>
+            @if (errorMessage) {
+                <p class="form-error-hint" role="alert">{{ errorMessage }}</p>
+            }
+
+            <button class="auth-submit" type="submit" [disabled]="isSubmitting">
+                {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+            </button>
         </form>
 
         <p class="auth-switch">
