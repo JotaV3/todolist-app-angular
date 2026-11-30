@@ -6,7 +6,7 @@ import { TaskRequest, TaskResponse } from '../task/task';
 @Injectable({ providedIn: 'root' })
 export class TaskService {
     private readonly http = inject(HttpClient);
-    private readonly baseUrl = 'https://todolist-api-java-y415.onrender.com/tasks';;
+    private readonly baseUrl = 'https://todolist-api-java-y415.onrender.com/api/tasks';
 
     delete(id: number): Observable<void>{
         return this.http.delete<void>(`${this.baseUrl}/${id}/me`);
