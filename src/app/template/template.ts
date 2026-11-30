@@ -3,7 +3,7 @@ import { TaskRegistration } from '../task/task-registration/task-registration';
 import { TaskTemplate } from '../task/task-template/task-template';
 import { TaskResponse } from '../task/task';
 import { TaskService } from '../services/task-service';
-import { filter } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [TaskRegistration, TaskTemplate],
@@ -20,12 +20,12 @@ export class Template implements OnInit{
   ngOnInit(): void {
     this.isFormVisible = false;
 
-    this.taskService.getAllByUserId().subscribe({
-      next: allTasks =>{
-        this.taskList.set(allTasks)
+    this.taskService.getAllByUser().subscribe({
+      next: response => {
+        this.taskList.set(response)
       },
 
-      error: error => console.log("Get all tasks error")
+      error: error => this.handleApiErrorResponse(error)
     })
   }
 
@@ -50,5 +50,12 @@ export class Template implements OnInit{
 
       error: error => console.error("Error deleting task")
     })
+  }
+
+  private handleApiErrorResponse(error: HttpErrorResponse): void{
+    switch(error.status){
+      case 404: // 404 === 'Not Found'
+        console.log("Tasks not found.");
+    }
   }
 }

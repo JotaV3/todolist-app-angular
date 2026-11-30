@@ -29,18 +29,11 @@ export class TaskRegistration implements OnInit{
     this.cancel.emit();
   }
 
+  // on submit create task
   onSubmit(): void{
     if(this.isFormInvalid()) return;
 
-    const payload = this.createTaskRequest();
-    this.service.create(payload).subscribe({
-      next: (response) => {
-        console.log('Card created succefully.', response);
-
-        this.created.emit(response);
-      },
-      error: (error) => this.handleApiResponseError(error)
-    });
+    this.createTask();
   }
   
   private applyApiError(invalidFieldList: InvalidField[]): void{
@@ -52,24 +45,30 @@ export class TaskRegistration implements OnInit{
       }
     });
   }
+  
+  private createTask(): void{
+    const payload: TaskRequest = {
+      ...this.form.getRawValue(),
+      taskStatusCode: 2 // initialize with 2 === 'InProgress'
+    }
 
-  private handleApiResponseError(responseError: HttpErrorResponse): void{
+    this.service.create(payload).subscribe({
+      next: (response) => {
+        console.log('Task created succefully.', response);
+
+        this.created.emit(response);
+      },
+      error: (error) => this.handleApiErrorResponse(error)
+    });
+  }
+
+  private handleApiErrorResponse(responseError: HttpErrorResponse): void{
+    // 422 = Unprocessable Content
     if(responseError.status === 422 && responseError.error?.invalidFieldList){
       this.applyApiError(responseError.error?.invalidFieldList);
     } else{
       console.log("Unexpected error.");
     }
-  }
-
-  // the userId is associated with a user already saved in the database.
-  private createTaskRequest(): TaskRequest {
-    const taskRequest: TaskRequest = {
-      ...this.form.getRawValue(),
-      userId: 1,
-      taskStatusCode: 2
-    }
-
-    return taskRequest;
   }
 
   private initializeFormGroup(){
